@@ -14,7 +14,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jo5lq"]
 
-[node name="Player" type="CharacterBody3D" unique_id=29801732]
+[node name="Player" type="CharacterBody3D" unique_id=29801732 groups=["player"]]
 script = ExtResource("1_8afob")
 bullet = ExtResource("2_5gtgg")
 

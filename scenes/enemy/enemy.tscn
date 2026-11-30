@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bj5yr2pjq1rce"]
+
+[ext_resource type="Script" uid="uid://5nnunp071c33" path="res://scenes/enemy/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://bipw66a8b8crn" path="res://scenes/player/state_machine/state_machine.gd" id="2_sm"]
+[ext_resource type="Script" uid="uid://5vrtdpicmjkw" path="res://scenes/player/state_machine/idle_state.gd" id="3_idle"]
+[ext_resource type="Script" uid="uid://b8n7w7dw8t313" path="res://scenes/player/state_machine/walk_state.gd" id="4_walk"]
+[ext_resource type="Script" uid="uid://8l2kybm5acmg" path="res://scenes/player/state_machine/sprint_state.gd" id="5_sprint"]
+[ext_resource type="Script" uid="uid://k1e7x2clb3d0" path="res://scenes/player/state_machine/exhausted_state.gd" id="6_exh"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_jo5lq"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_jo5lq"]
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1502916629]
+script = ExtResource("1_enemy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=800661462]
+mesh = SubResource("CapsuleMesh_jo5lq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=518687280]
+shape = SubResource("CapsuleShape3D_jo5lq")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1447434112]
+path_desired_distance = 2.0
+target_desired_distance = 2.0
+path_max_distance = 15.01
+
+[node name="StateMachine" type="Node" parent="." unique_id=733302678 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_sm")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1594023626]
+script = ExtResource("3_idle")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=1910194327]
+script = ExtResource("4_walk")
+
+[node name="Sprint" type="Node" parent="StateMachine" unique_id=1090382805]
+script = ExtResource("5_sprint")
+
+[node name="Exhausted" type="Node" parent="StateMachine" unique_id=971926103]
+script = ExtResource("6_exh")

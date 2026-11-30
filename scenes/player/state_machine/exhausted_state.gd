@@ -1,7 +1,8 @@
 class_name Exhausted extends State
 
 func enter() -> void:
-	actor.tween_fov(actor.normal_FOV)
+	if actor.has_method("tween_fov"):
+		actor.tween_fov(actor.normal_FOV)
 	actor.speed = 3.0
 
 func physics_update(delta: float) -> void:
