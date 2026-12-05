@@ -12,10 +12,6 @@ signal stamina_changed(current: float)
 @export_group("Targeting")
 @export var target: Node3D
 
-@export_group("Camera Compatibility")
-@export_range(1, 179) var sprint_FOV: float = 100.0
-@export_range(1, 179) var normal_FOV: float = 75.0
-
 var is_moving: bool = false
 var is_sprinting: bool = false
 
