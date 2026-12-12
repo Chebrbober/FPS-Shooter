@@ -14,6 +14,10 @@ func physics_update(delta: float) -> void:
 	actor.speed = sprint_speed
 	actor.stamina -= actor.stamina_cost * delta
 
+	if actor.has_method("wants_to_shoot") and actor.wants_to_shoot():
+		state_machine.transition_to("AimShot")
+		return
+
 	var wants_sprint: bool = actor.is_sprinting if "is_sprinting" in actor else Input.is_action_pressed("sprint")
 	if actor.stamina <= 0.0:
 		actor.stamina = 0

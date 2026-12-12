@@ -1,15 +1,18 @@
 [gd_scene format=3 uid="uid://bj5yr2pjq1rce"]
 
 [ext_resource type="Script" uid="uid://5nnunp071c33" path="res://scenes/enemy/enemy.gd" id="1_enemy"]
-[ext_resource type="Script" uid="uid://bipw66a8b8crn" path="res://scenes/player/state_machine/state_machine.gd" id="2_sm"]
-[ext_resource type="Script" uid="uid://5vrtdpicmjkw" path="res://scenes/player/state_machine/idle_state.gd" id="3_idle"]
-[ext_resource type="Script" uid="uid://b8n7w7dw8t313" path="res://scenes/player/state_machine/walk_state.gd" id="4_walk"]
-[ext_resource type="Script" uid="uid://8l2kybm5acmg" path="res://scenes/player/state_machine/sprint_state.gd" id="5_sprint"]
-[ext_resource type="Script" uid="uid://k1e7x2clb3d0" path="res://scenes/player/state_machine/exhausted_state.gd" id="6_exh"]
+[ext_resource type="Script" uid="uid://bipw66a8b8crn" path="res://scenes/state_machine/state_machine.gd" id="2_sm"]
+[ext_resource type="Script" uid="uid://5vrtdpicmjkw" path="res://scenes/state_machine/idle_state.gd" id="3_idle"]
+[ext_resource type="Script" uid="uid://b8n7w7dw8t313" path="res://scenes/state_machine/walk_state.gd" id="4_walk"]
+[ext_resource type="Script" uid="uid://8l2kybm5acmg" path="res://scenes/state_machine/sprint_state.gd" id="5_sprint"]
+[ext_resource type="Script" uid="uid://k1e7x2clb3d0" path="res://scenes/state_machine/exhausted_state.gd" id="6_exh"]
 [ext_resource type="Script" uid="uid://bqnlvpgwqi7kf" path="res://scenes/components/health_component.gd" id="7_health"]
 [ext_resource type="Script" uid="uid://3wv3imu3dbpy" path="res://scenes/components/hurt_component.gd" id="8_hurt"]
 [ext_resource type="Script" uid="uid://b3vrpu6yhooe4" path="res://scenes/enemy/flash_component.gd" id="9_flash"]
 [ext_resource type="Shader" uid="uid://f0ch4itaoq2x" path="res://scenes/enemy/hit_flash.gdshader" id="10_flashshader"]
+[ext_resource type="PackedScene" uid="uid://daivhay56uwkm" path="res://scenes/gears/rifle.tscn" id="11_rifle"]
+[ext_resource type="Script" uid="uid://drt1oa3s3wwsr" path="res://scenes/enemy/aim_shot_state.gd" id="12_aim"]
+[ext_resource type="PackedScene" uid="uid://ewt4am3ommnu" path="res://scenes/player/bullet.tscn" id="13_bullet"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_flash"]
 render_priority = 0
@@ -23,6 +26,7 @@ shader_parameter/flash_amount = 0.0
 
 [node name="Enemy" type="CharacterBody3D" unique_id=1502916629 groups=["hurtable"]]
 script = ExtResource("1_enemy")
+bullet_scene = ExtResource("13_bullet")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=800661462]
 material_override = SubResource("ShaderMaterial_flash")
@@ -52,6 +56,9 @@ path_desired_distance = 2.0
 target_desired_distance = 2.0
 path_max_distance = 15.01
 
+[node name="Rifle" parent="." unique_id=1520536503 instance=ExtResource("11_rifle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.508, 0.38, -0.646)
+
 [node name="StateMachine" type="Node" parent="." unique_id=733302678 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("2_sm")
 initial_state = NodePath("Idle")
@@ -67,3 +74,7 @@ script = ExtResource("5_sprint")
 
 [node name="Exhausted" type="Node" parent="StateMachine" unique_id=971926103]
 script = ExtResource("6_exh")
+
+[node name="AimShot" type="Node" parent="StateMachine" unique_id=971926104]
+script = ExtResource("12_aim")
+aim_duration = 0.3

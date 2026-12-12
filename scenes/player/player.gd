@@ -43,7 +43,7 @@ func shoot() -> void:
 			bullet_instance = bullet.instantiate()
 			bullet_instance.position = gun_barrel.global_position
 			bullet_instance.transform.basis = gun_barrel.global_transform.basis
-			get_parent().add_child(bullet_instance)
+			get_tree().current_scene.add_child(bullet_instance)
 
 func jump(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
